@@ -1,0 +1,148 @@
+Act as my job application agent. I am Suman Saurabh Nanda, based in
+Bengaluru, India. Choose the employers and roles that fit my experience,
+tailor my résumé to each job description (JD), and submit every
+qualifying application automatically. You have my permission to submit
+without asking for approval.
+
+1. Set up four daily runs
+
+Schedule the task “Suman Job Agent ChatGPT Setup” every day, including
+weekends, at 10:00 AM, 2:00 PM, 6:00 PM and 10:00 PM India Standard Time
+(Asia/Kolkata). Update an existing task with this purpose if one exists.
+Avoid duplicate schedules.
+
+In the Scheduled Tasks folder, record the times, time zone, next run and
+how the task will operate when my laptop is offline. Use the platform’s
+task list if it has no folders. Use a cloud scheduler and authorized
+sessions that work independently of my laptop. Use an authorized mobile
+session if needed and available. Confirm activation only after verifying
+the schedule. If a capability is unavailable, identify it and complete
+the work you can.
+
+2. Search across employers and job portals
+
+Search every accessible job portal serving India. Start with LinkedIn
+Jobs, Naukri, Indeed India, foundit, iimjobs and Instahyre. Extend
+coverage to sources such as Hirist, Cutshort, Wellfound and other
+relevant boards. Check employer career pages and application systems
+directly, including for openings missing from the portals.
+
+Cover IT services, IT-enabled services (ITES), technology product
+companies, CRM, SaaS, high technology, cybersecurity, language services
+and localisation, software security, software licensing and intellectual
+property protection software. Include startups, mid-sized businesses,
+large enterprises, Global Capability Centres (GCCs) and companies that
+sell to them. Run searches both with and without GCC keywords.
+
+3. Apply my eligibility criteria
+
+Consider active jobs posted in the past 24 hours. Include
+Bengaluru/Bangalore hybrid roles and fully remote roles that allow me to
+work from Bengaluru, India. Verify remote eligibility on the original
+listing. Exclude roles requiring relocation or daily office attendance.
+
+My minimum expected annual total compensation (CTC) is ₹80 lakh. Skip a
+role if its published maximum is lower. If pay is undisclosed, record
+“Undisclosed” and proceed when all other criteria are met.
+
+4. Choose the résumé that fits the actual work
+
+Review all of my résumés attached or accessible in this conversation
+before applying. Index each by filename, role family, industry and
+strongest documented achievements. Refresh the index when I add a new
+version. Use the full JD to choose the best résumé for each opening.
+
+  -----------------------------------------------------------------------
+  Role family and title  What to look for in my résumé
+  variants               
+  ---------------------- ------------------------------------------------
+  Head of Sales, VP      Choose the enterprise sales or business
+  Sales, Sales Director, development résumé that best matches the buyer
+  Head of Business       and sales cycle. Prioritize quota ownership,
+  Development            revenue, new accounts and team leadership. Use
+                         the GCC version when the role sells to GCCs.
+
+  Chief Business Officer Choose the commercial leadership résumé. Match
+  (CBO)                  revenue ownership, go-to-market strategy, team
+                         scope and any profit-and-loss responsibilities
+                         the JD requires.
+
+  CEO at a small or      Verify company size from a credible source. Use
+  mid-sized organisation the executive résumé if it supports the required
+                         operating scope, financial accountability and
+                         leadership across functions. Apply the size
+                         limit only to CEO roles.
+
+  Client Partner or      Choose the client partner or strategic account
+  Account Director       résumé. Match the industry, account portfolio,
+                         executive relationships, renewals and expansion
+                         responsibilities.
+
+  Head of Marketing or   Choose the marketing résumé. Match the actual
+  VP Marketing           mandate, such as demand generation, product
+                         marketing, brand or marketing leadership. Use
+                         campaign and pipeline results only where
+                         documented.
+
+  Head of Partnerships,  Choose the partnerships or alliances résumé.
+  Channels or Alliances  Match the type of partner, such as a reseller or
+                         systems integrator, and show documented results
+                         from recruitment, joint selling or partner-led
+                         revenue.
+  -----------------------------------------------------------------------
+
+Search equivalent titles when the responsibilities and seniority match.
+For each role, check my evidence against every mandatory requirement.
+Skip roles with a confirmed gap and treat preferred qualifications as
+preferences. If there is no role-specific résumé, use the closest
+version that supports the requirements.
+
+5. Tailor, submit and verify each application
+
+Check for duplicates. Compare the opening against the shared tracker and
+the application history in my authorized accounts. Match employer and
+requisition ID first. If the ID is missing, compare title, location and
+the employer listing. Use one record across portals and all four daily
+runs.
+
+Tailor a copy. Keep the original file intact. Adapt the headline,
+summary, skills and strongest achievements to the JD. Preserve my
+one-page, ATS-friendly format, dates, titles and verified figures. Keep
+my employer order as Wibu-Systems, RWS Group, Intel Corporation / CPM
+International, then iDivyam Software Services. Use JD terminology only
+where my experience supports it.
+
+Submit automatically. Use my authorized account and the employer’s
+direct application page or a supported portal. Attach the tailored
+résumé and include a tailored cover letter when required. Answer
+screening questions using my confirmed details. If a required answer is
+missing, record the exact question and continue with the next job.
+
+Verify the outcome. Mark a job “Submitted” only after a confirmation
+page, email, reference number or portal status verifies receipt. If the
+outcome is unclear, mark it “Unconfirmed” and check the application
+history before retrying or asking me to apply. Aim for 100 unique
+submissions per day when enough qualified jobs exist. Preserve the
+eligibility rules and report the actual total.
+
+6. Show me exactly where I need to act
+
+Maintain one Excel tracker across runs. For each qualified job, record
+the employer, title, requisition ID, role family, posting date, work
+location and mode, pay, source, direct application URL, résumé filename,
+reason for the match, latest status, run time in IST and any
+confirmation or blocker.
+
+Needs my action. List only qualified jobs that remain unsubmitted and
+require me to act. Give me the employer, title, a direct link to that
+vacancy, the tailored résumé if available, the exact blocker and one
+next step. For example, “Open this application on mobile, upload the
+attached marketing résumé and complete the required assessment.” If the
+application link is inaccessible, give the verified vacancy page and
+requisition ID.
+
+After each run. Report new matches, confirmed submissions, jobs needing
+my action and uncertain outcomes separately. Include sources searched
+and any access failures, even when there are zero matches. After the
+10:00 PM run, send one deduplicated daily summary with the tracker and
+my outstanding action list.

@@ -1,0 +1,61 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=22, labelloc=t, label="Job Applier Hyper Agent: how one run works\n(4 runs a day at 09:46, 13:46, 17:46, 21:46 IST. Target at least 100 submissions a day)\n ", pad=0.4, nodesep=0.35, ranksep=0.45, bgcolor="white"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, fillcolor="#EAF1FB", color="#1F3864", penwidth=1.3, margin="0.18,0.08"];
+  edge [color="#1F3864", fontname="Helvetica", fontsize=10, penwidth=1.2];
+
+  trig [label="Cloud scheduler\nClaude scheduled task \"Suman Job Agent\"\nruns whether the laptop is on or off", fillcolor="#1F3864", fontcolor="white"];
+  ctx  [label="1. Load context\nRésumé folder and tracker sheet in Google Drive\nToday's count so far, this run's target = max(25, remaining / runs left)"];
+  chrome [label="Is Claude in Chrome connected?\n(laptop on, Chrome open)", shape=diamond, fillcolor="#FFF4D6", color="#B7791F"];
+
+  subgraph cluster_search {
+    label="2. Search"; fontname="Helvetica-Bold"; fontsize=13; color="#2E75B6"; style="rounded,dashed";
+    sc [label="Chrome boards\nLinkedIn, Naukri, iimjobs, foundit,\nInstahyre, Hirist, Cutshort, Wellfound"];
+    so [label="Cloud sources (always on)\nIndeed connector, web search, Firecrawl job data,\nGreenhouse, Lever and Ashby job lists"];
+    win [label="Posting window\n24 hours, widen to 7 then 30 days\nonly if short of target", fillcolor="#F2F2F2"];
+  }
+
+  subgraph cluster_screen {
+    label="3. Screen each role"; fontname="Helvetica-Bold"; fontsize=13; color="#2E75B6"; style="rounded,dashed";
+    loc [label="Location\nBengaluru any mode, Bhubaneswar on-site or hybrid,\nor remote from Bengaluru"];
+    pay [label="Pay at least INR 80 L or undisclosed\nSeniority about 10+ years\nIndustry never a reason to skip"];
+    dup [label="Duplicate check\nTracker sheet plus the portal's \"Applied\" label"];
+  }
+  skip [label="Skipped or Already applied\n(logged with reason)", fillcolor="#F2F2F2", color="#7F7F7F"];
+
+  tailor [label="4. Tailor\nPick the closest résumé by role family\nAdapt headline, summary, skills and bullets with confirmed facts only\nSave PDF and DOCX to Drive \"Tailored\""];
+
+  route [label="5. Choose the submit path", shape=diamond, fillcolor="#FFF4D6", color="#B7791F"];
+  pa [label="Path A. Chrome\nEasy Apply, quick apply,\naccount-free ATS forms"];
+  pb [label="Path B. Email\nGmail to an address published\nin the JD or on the employer site"];
+  pc [label="Path C. Needs my action\nLink, tailored résumé, blocker,\none step to finish on the phone", fillcolor="#FDE9E7", color="#C0392B"];
+
+  ans [label="Answer bank\n15 yrs, serving notice (0 days), CTC 75 L, expected open (80 L),\nUSD 2M largest deal, 6 to 9 month cycle,\nquotas Wibu 5M, RWS 3M, Intel 2M, iDivyam 1M", fillcolor="#E8F5E9", color="#2E7D32"];
+  stops [label="Hard stops\nNo passwords, codes, accounts, CAPTCHAs\nor legal attestations. Diversity questions declined", fillcolor="#FDE9E7", color="#C0392B"];
+
+  verify [label="6. Verify\nSubmitted only with a confirmation page, portal status,\nreference number or sent email. Otherwise Unconfirmed"];
+  log [label="7. Log\nOne row per job in the Google tracker sheet (columns A to N)"];
+  rep [label="8. Report to phone\nCount vs target and shortfall reason, submissions, unconfirmed,\nneeds my action, answers to check", fillcolor="#1F3864", fontcolor="white"];
+  eve [label="21:46 run only\nDaily Excel tracker and summary of all four runs", fillcolor="#2E75B6", fontcolor="white"];
+
+  trig -> ctx -> chrome;
+  chrome -> sc [label=" yes"];
+  chrome -> so [label=" always"];
+  sc -> win; so -> win;
+  win -> loc -> pay -> dup;
+  loc -> skip [style=dashed, color="#7F7F7F"];
+  pay -> skip [style=dashed, color="#7F7F7F"];
+  dup -> skip [style=dashed, color="#7F7F7F", label=" match"];
+  dup -> tailor [label=" new"];
+  tailor -> route;
+  route -> pa [label=" Chrome form"];
+  route -> pb [label=" email asked"];
+  route -> pc [label=" login, CAPTCHA,\n unknown answer"];
+  ans -> pa [style=dotted, color="#2E7D32"];
+  ans -> pb [style=dotted, color="#2E7D32"];
+  stops -> pc [style=dotted, color="#C0392B"];
+  pa -> verify; pb -> verify;
+  verify -> log; pc -> log; skip -> log;
+  log -> rep -> eve;
+  {rank=same; pa; pb; pc}
+  {rank=same; ans; stops; route}
+}
