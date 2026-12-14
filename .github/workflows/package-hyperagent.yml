@@ -1,5 +1,8 @@
 name: Package HyperAgent
 on:
+  push:
+    branches: [main]
+    paths: ["product/VERSION"]
   workflow_dispatch:
     inputs:
       build_android:
@@ -43,7 +46,7 @@ jobs:
           retention-days: 7
   android:
     name: Android test APK
-    if: inputs.build_android
+    if: github.event_name == 'push' || inputs.build_android
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -74,7 +77,7 @@ jobs:
           retention-days: 7
   ios:
     name: iOS simulator compile check
-    if: inputs.check_ios
+    if: github.event_name == 'workflow_dispatch' && inputs.check_ios
     runs-on: macos-latest
     timeout-minutes: 20
     steps:
