@@ -1,0 +1,92 @@
+name: Package HyperAgent
+on:
+  workflow_dispatch:
+    inputs:
+      build_android:
+        description: Build a test APK for Android
+        type: boolean
+        default: true
+      check_ios:
+        description: Check iOS compilation on a macOS runner
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  workspace:
+    name: Test and package the private workspace
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout: /product/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Run offline tests
+        working-directory: product
+        run: |
+          python -m pip install -r requirements.txt
+          python -m unittest discover -s tests
+      - name: Archive tracked product files only
+        run: git archive --format=zip --output=HyperAgent.zip HEAD -- product/
+      - uses: actions/upload-artifact@v6
+        with:
+          name: HyperAgent-workspace
+          path: HyperAgent.zip
+          if-no-files-found: error
+          retention-days: 7
+  android:
+    name: Android test APK
+    if: inputs.build_android
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout: /product/mobile/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+          cache-disabled: true
+      - name: Check the client and build for a test device
+        working-directory: product/mobile
+        run: |
+          java tests/HostCheck.java
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+          gradle --no-daemon -p android assembleDebug
+      - uses: actions/upload-artifact@v6
+        with:
+          name: HyperAgent-Android-test
+          path: product/mobile/android/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 7
+  ios:
+    name: iOS simulator compile check
+    if: inputs.check_ios
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout: /product/mobile/ios/
+          sparse-checkout-cone-mode: false
+      - name: Build without a signing identity
+        working-directory: product/mobile/ios
+        run: |
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          swift Icon.swift
+          xcodegen generate
+          xcodebuild -project HyperAgent.xcodeproj -scheme HyperAgent -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build

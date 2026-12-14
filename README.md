@@ -10,6 +10,8 @@ Track applications, scan selected company boards and prepare Word or PDF drafts 
 
 The app starts with scheduled scans off. It keeps a separate database and leaves the existing automation below in place. Application submission remains a separate step. Keep the full repository private.
 
+**Optional builds on GitHub** — In [Package HyperAgent](https://github.com/ssnsonu13-ai/Job-Applier-Hyper-Agent/actions/workflows/package-hyperagent.yml), choose **Run workflow** on `main`. The workflow tests and packages `product/`. Leave Android selected to build a test APK. Select the iOS option for a simulator compile check. After a successful run, open **Artifacts** on the run page and download the workspace or Android package. The Android APK is for testing. iPhones require a separate signed build. Runs can use GitHub Actions minutes. This build only runs when started by hand.
+
 [![HyperAgent on desktop with fictional records](product/docs/desktop.png)](product/README.md)
 
 ## Existing job application automation
