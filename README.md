@@ -1,5 +1,19 @@
 # Job Applier Hyper Agent
 
+## HyperAgent 1.0 for web and mobile
+
+[Start the app](product/README.md) · [Windows, Mac and server setup](product/docs/INSTALL.md) · [Android and iOS](product/mobile/README.md)
+
+Track applications, scan selected company boards and prepare Word or PDF drafts in a password-protected workspace. The web app runs on your computer. To use the same data on a phone, connect both devices to your own private HTTPS server.
+
+**First run on Windows** — Install Python 3.11 or newer, open `product` and double-click `Start-Windows.cmd`. Sign in with the password printed in that window. Choose **Import tracker → Import repository history** to copy the existing records into the app. Use **My profile → Load repository résumé** to preview the source résumé before saving.
+
+The app starts with scheduled scans off. It keeps a separate database and leaves the existing automation below in place. Application submission remains a separate step. Keep the full repository private.
+
+[![HyperAgent on desktop with fictional records](product/docs/desktop.png)](product/README.md)
+
+## Existing job application automation
+
 An AI job application agent for **Suman Saurabh Nanda**, a senior enterprise B2B sales, business development and partnerships leader based in Bengaluru, India.
 
 It runs on Claude as a cloud scheduled task four times a day. Each run finds senior roles that fit, tailors a résumé copy to the job description, submits where it can, verifies every outcome, logs it in one tracker, and sends a report to the phone.

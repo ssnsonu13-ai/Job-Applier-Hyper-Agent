@@ -1,0 +1,24 @@
+name: hyper-agent
+services:
+  web:
+    build:
+      context: .
+    restart: unless-stopped
+    environment:
+      HYPER_PASSWORD: "${HYPER_PASSWORD:?Set a strong HYPER_PASSWORD in .env first}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      OPENAI_MODEL: "${OPENAI_MODEL:-}"
+      FORWARDED_ALLOW_IPS: "${HYPER_TRUSTED_PROXY:-127.0.0.1}"
+    ports:
+      - "127.0.0.1:${HYPER_PORT:-8000}:8000"
+    volumes:
+      - data:/var/lib/hyper-agent
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+volumes:
+  data:

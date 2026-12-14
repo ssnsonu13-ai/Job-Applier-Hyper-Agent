@@ -1,0 +1,33 @@
+const paths = {
+  home:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  bag:'M9 6V4q0-1 1-1h4q1 0 1 1v2M4 6h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2ZM2 11q10 4 20 0M12 12v3',
+  queue:'M4 3h16v18H4zM8 9l2 2 5-5M8 16h8',
+  doc:'M6 2h8l5 5v15H5V2zM14 2v6h5M9 12h6M9 16h6',
+  run:'M8 5v14l12-7z',
+  pulse:'M2 12h5l3-9 4 18 3-9h5',
+  settings:'M3 6h4m4 0h10M3 18h10m4 0h4M3 12h12m4 0h2M7 4h4v4H7zM13 16h4v4h-4zM15 10h4v4h-4z',
+  profile:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-1a8 6 0 0 1 16 0v1',
+  logout:'M10 4H4v16h6M9 12h13m-5-5 5 5-5 5',
+  search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',
+  download:'M12 3v12M7 10l5 5 5-5M4 15v5h16v-5',
+  upload:'M12 15V3M7 8l5-5 5 5M4 15v5h16v-5',
+  plus:'M5 12h14M12 5v14', close:'M6 6l12 12M18 6 6 18',
+  calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M8 3v4M16 3v4M3 10h18M8 14h2m4 0h2m-8 3h2',
+  send:'M3 10 21 3l-7 18-4-8zM10 13 21 3',
+  check:'m5 12 4 4 10-10',
+  bell:'M3 18h18q-3-2-3-9a6 6 0 1 0-12 0q0 7-3 9ZM10 21h4',
+  clock:'M12 7v5l4 2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Z',
+  arrow:'M4 12h16M14 6l6 6-6 6', right:'M9 6l6 6-6 6', left:'M15 6l-6 6 6 6',
+  external:'M12 5H4v15h15v-8M14 3h7v7M10 14 21 3',
+  edit:'M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4', menu:'M3 6h18M3 12h18M3 18h18',
+  refresh:'M21 10a9 9 0 0 0-15-5l-3 3M3 3v5h5M3 14a9 9 0 0 0 15 5l3-3M21 21v-5h-5',
+  shield:'M12 2 3 6v6c0 5 5 8 9 10 4-2 9-5 9-10V6zM8 12l3 3 5-6',
+  bars:'M4 20v-7h3v7zM11 20V4h3v16zM18 20V9h3v11z',
+  pin:'M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+  spark:'M10 4q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9ZM19 2v6m-3-3h6',
+  phone:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M11 18h2',
+  more:'M4 12h1m6 0h1m6 0h1',folder:'M3 6h6l2 2h10v12H3zM3 6V4h7l2 2h7v2',
+  lock:'M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2M8 10V7a4 4 0 1 1 8 0v3M12 14v3'
+}
+export const icon = (name, size=18) => '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>'
+

@@ -1,0 +1,14 @@
+android/.gradle/
+android/.idea/
+android/build/
+android/local.properties
+android/*.iml
+ios/App/Brand.xcassets/
+ios/HyperAgent.xcodeproj/
+ios/DerivedData/
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+*.apk
+*.ipa
