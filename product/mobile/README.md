@@ -12,6 +12,12 @@ These native clients open the same private workspace as the web app. A change sa
 
 The phone needs a network connection to the private host. These clients leave scanning and other background work to the server. Changing or closing the app does not switch off the server.
 
+## Use the Android test download
+
+For a local test on your own Android device, download **HyperAgent-debug.apk** from a source you trust. In the repository, open the latest successful **Package HyperAgent** run under **Actions** and extract the **HyperAgent-Android-test** ZIP to get the APK. Install the APK on your test device, then connect to the same HTTPS host described above. Only allow installation from a trusted source and turn off that permission afterwards. Keep device protection enabled. A hosted runner generates a temporary debug key. A future build signed with a different key may require uninstalling the test app first. Your server keeps the application data.
+
+To use an iPhone without building a signed client, open your private HTTPS app in Safari and choose **Share → Add to Home Screen**. The app needs the server online.
+
 ## Android phone or emulator
 
 Use a JDK 17 installation, Android SDK Platform 35, Build Tools 35.0.0 and Gradle 8.11.1. The [Android Gradle plugin](https://developer.android.com/build/releases/agp-8-9-0-release-notes) is pinned in the single-module project. The client supports Android 8.0 or newer. Keep Android System WebView updated.
@@ -21,7 +27,7 @@ From the repository root with the Android SDK configured, run these commands. Th
 ```sh
 cd product/mobile/android
 gradle assembleDebug
-adb install -r build/outputs/apk/debug/android-debug.apk
+adb install -r build/outputs/apk/debug/HyperAgent-debug.apk
 ```
 
 For Android Studio, run `gradle wrapper --gradle-version 8.11.1` inside the Android folder once, then open the folder and select **Run** with your emulator or device. Use the debug build only for development. For private distribution create a signed release using a keystore you control and keep outside the repo.
